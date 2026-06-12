@@ -68,21 +68,38 @@ need and runs reviews in parallel with polish.
 - [ ] Evaluate V2: Shared Drives + Team plan; permission bulk-fix (scope
       upgrade — decide consciously, see doc 04)
 
-## Costs
+## Costs — year-1 outlay, line by line
 
-| Item | One-time | Recurring |
-|---|---|---|
-| Domain | ~$12/yr | $12/yr |
-| GCP (Cloud Run + small Cloud SQL + KMS) | — | ~$30–80/mo early |
-| **CASA Tier 2 lab** | — | **~$540–1,800/yr** |
-| Stripe | — | 2.9% + 30¢/txn (+Tax 0.5%) |
-| Email (Postmark) | — | ~$15/mo |
-| Sentry / Plausible | — | $0–26/mo (free tiers OK) |
-| LLC formation (recommended) | ~$100–500 | ~$50–800/yr by state |
-| Legal review of privacy/ToS (optional but wise) | ~$300–1,000 | — |
+Two scenarios: *bare minimum* (free tiers, DIY everything, no legal entity
+yet) vs. *recommended* (LLC before charging, a legal pass on the policies,
+paid tooling tiers).
 
-**Realistic year-1 outlay ≈ $2,000–4,500.** Break-even ≈ 50–90 Pro annual
-subscribers.
+| Line item | Bare minimum | Recommended | Notes |
+|---|---|---|---|
+| Domain | $12 | $12 | One domain; app, privacy policy and OAuth all live on it |
+| GCP hosting (Cloud Run + small Cloud SQL) | ~$240 ($20/mo) | ~$600 ($50/mo) | Cloud Run scales to zero; the DB is the floor. Firestore instead of Cloud SQL pushes the minimum near $0 |
+| **CASA Tier 2 lab** | $540 | $1,000–1,800 | The big mandatory line; cheapest lab plan vs. one with more hand-holding. See doc 04 |
+| Transactional email | $0 | $180 ($15/mo) | Resend/Postmark free tiers cover low volume at first |
+| Monitoring (Sentry, analytics) | $0 | ~$300 | Free tiers are genuinely enough until traction |
+| LLC formation + annual fee | $0 | $150–1,300 | Optional for development; recommended before charging (liability separation, looks better on the listing). Varies hugely by state |
+| Legal pass on privacy/ToS | $0 (templates) | $300–1,000 | Google reviewers read the privacy policy; a carefully edited template is acceptable, a lawyer pass is safer |
+| Misc (icon/screenshots, demo video) | $0 (DIY) | ~$100–200 | |
+| **Total fixed, year 1** | **≈ $800–1,000** | **≈ $2,600–4,500** | |
+
+Deliberately **not** in the fixed table:
+
+- **Stripe fees are proportional, not fixed**: 2.9% + 30¢ per transaction
+  (+0.5% with Stripe Tax, +1.5% on international cards). A $49 annual
+  subscription nets ≈ $46.80 domestic. They only exist when revenue exists.
+- **Your time** — roughly 6 weeks of build plus review-waiting time — is the
+  real biggest cost.
+
+**Break-even:** at ≈ $47 net per annual subscriber, bare minimum breaks even
+at ~20 subscribers; the recommended scenario at ~55–95.
+
+**Cost shape after year 1:** the one-time items (legal, formation, design
+assets) don't recur, so year 2 drops to roughly CASA renewal + hosting + LLC
+annual fee ≈ **$1,200–2,500/yr**.
 
 ## Top risks & mitigations
 

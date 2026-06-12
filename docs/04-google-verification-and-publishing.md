@@ -33,28 +33,60 @@ weeks** with possible back-and-forth.
 
 ## Gate 2 — CASA Tier 2 security assessment
 
-Restricted Drive scopes require an annual **CASA (Cloud Application Security
-Assessment) Tier 2**, performed by a Google-authorized lab (e.g. TAC Security
-"Empanelled CASA Lab"; pricing roughly **$540–$1,800/year** depending on plan;
-must be **revalidated every 12 months** from the Letter of Assessment date).
+CASA (Cloud Application Security Assessment) is run by the **App Defense
+Alliance** on Google's behalf. Restricted Drive scopes require an annual
+**Tier 2** assessment. Step by step:
 
-What it involves (Tier 2 = mostly automated + questionnaire, not a full
-hands-on pentest):
-- Self-assessment questionnaire based on OWASP ASVS controls.
-- Automated scanning (SAST/dependency scan — they typically run or accept
-  FluidAttacks/similar output against your repo) and a deployed-app scan.
-- Evidence of: encryption in transit (TLS) and at rest, access control on
-  every endpoint, secure token storage, logging/monitoring, vulnerability
-  management process, data deletion capability, incident response contact.
+1. **It's triggered, not initiated.** After we submit restricted-scope OAuth
+   verification (Gate 1), Google emails us that we're in scope for a security
+   assessment and which tier applies. New apps with restricted Drive scopes
+   get **Tier 2**. (Tier 3 — a full hands-on lab audit, several thousand
+   dollars — is for high-risk cases like very large user counts or
+   server-side storage of file *contents*, which we deliberately avoid.)
+2. **Pick and pay an authorized lab.** Only Google-approved labs can issue
+   the letter — TAC Security, DEKRA, Leviathan, Prescient Security,
+   Bishop Fox, NetSentries are current examples. They compete on price; for a
+   small single-service app, TAC Security's entry plans
+   (**≈ $540–$1,800/year**) are the usual choice. Get two quotes — the
+   deliverable is identical.
+3. **Do the work ourselves — Tier 2 is "verified self-scan."** The lab gets
+   no source-code or infrastructure access. We:
+   - run the ADA-approved scanners against our own app: a **SAST scan** of
+     the codebase (FluidAttacks' open-source scanner is the commonly accepted
+     one) plus a dynamic/dependency scan of the deployed app;
+   - fill in a **self-assessment questionnaire** mapped to OWASP ASVS
+     controls: token storage, encryption in transit/at rest, access control
+     on every endpoint, logging/monitoring, data deletion, vulnerability
+     management process, incident-response contact;
+   - upload scan output + questionnaire + evidence (screenshots, config) to
+     the CASA portal / lab.
+4. **Remediation round.** The lab reviews and returns findings — typically
+   flagged dependency vulnerabilities, a missing security header, or an
+   answer needing evidence. Fix, re-scan, re-submit. A clean codebase needs
+   one round; budget for two.
+5. **Letter of Validation (LoV), then Google sign-off.** The lab issues the
+   LoV; Google's trust & safety team marks verification complete.
+   End-to-end once testing begins: **1–3 weeks** — which is why we run it in
+   parallel with Gate 1 rather than after it.
+6. **The clock starts at the LoV date.** Revalidation is due **every 12
+   months from that date** (not launch). Missing it can get the restricted
+   scopes revoked — for this app that means the product stops working.
+   Renewal is the same process but faster: questionnaire and tooling already
+   exist.
 
 How our architecture choices pay off here: metadata-only scope, no stored file
 listings, tokens never client-side, KMS-encrypted refresh tokens, 24h TTL on
-report data, delete-my-data endpoint — each maps directly onto ASVS questions.
-Doc 05's checklist is essentially the CASA prep list.
+report data, delete-my-data endpoint, CodeQL/Dependabot in CI — each maps
+one-to-one onto questionnaire items. Doc 05's checklist is essentially the
+CASA prep list; building the app per doc 05 *is* most of the CASA prep.
 
-Plan: start CASA as soon as the prod app is feature-frozen; it can run in
-parallel with Gate 1's review. Budget 2–4 weeks for the process and one
-remediation round.
+Strategic note: CASA's annual cost is the only large unavoidable expense — and
+it's also the moat. Most hobby developers see it and walk away, which is why
+this niche has room for a trustworthy paid tool.
+
+References: [CASA Tier 2 process (App Defense Alliance)](https://appdefensealliance.dev/casa/tier-2/tier2-overview),
+[Complete & submit your CASA](https://appdefensealliance.dev/casa/tier-2/complete-submit),
+[Google security assessment help](https://support.google.com/cloud/answer/13465431).
 
 ## Gate 3 — Workspace Marketplace listing & review
 
